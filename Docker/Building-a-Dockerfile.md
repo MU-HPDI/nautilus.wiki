@@ -1,6 +1,6 @@
-# What is a Dockerfile?
+## What is a Dockerfile?
 A Dockerfile defines how a docker image will be built via a series of commands. The Dockerfile is a powerful tool because given a Dockerfile, your container can be built on any system with Docker installed.
-# Dockerfile Commands
+## Dockerfile Commands
 
 Each line in a Dockerfile begins with a command, which is the action that should be taken in the Docker build process. The most common and necessary commands are listed below:
 
@@ -33,7 +33,7 @@ The `RUN` command tells the docker build process to run a command inside the con
 
 The commands available for the `RUN` command are determined by the base container, i.e. apt will only be available in debian based containers.
 
-# A Simple Example
+## A Simple Example
 Here is a simple example of a Dockerfile that installs two python packages and copies in our code
 
 ```
@@ -49,4 +49,7 @@ COPY myscript.py  /workspace
 CMD /bin/bash
 ```
 
-# Sample Dockerfiles
+## Sample Dockerfiles
+
+There are sample Dockerfiles available in the [docker directory](https://vcs.missouri.edu/hpdi/nautilus/-/tree/main/docker) of this repo.
+
