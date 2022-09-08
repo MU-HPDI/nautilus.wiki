@@ -2,7 +2,7 @@
 From Wikipedia:
 >Docker is a set of platform as a service products that use OS-level virtualization to deliver software in packages called containers.  
 
-You can think of Docker as a mini-VM, so it contains all the packages, both at the OS and language level, necessary to run your software. 
+You can think of Docker containers as mini-VMs, so they contain all the packages, both at the OS and language level, necessary to run your software. 
 
 # Why Docker?
 Docker enables predictable and reliable deployment of software.
