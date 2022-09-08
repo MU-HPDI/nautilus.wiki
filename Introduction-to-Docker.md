@@ -9,7 +9,7 @@ By packaging software into Docker containers, we can portably move our software 
 
 # Getting Started 
 1. Download Docker desktop: https://www.docker.com/get-started/
-2. Start the getting started command:
+2. Start the getting started container:
 ```
 docker run -dp 80:80 docker/getting-started
 ```
