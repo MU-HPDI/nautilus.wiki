@@ -6,6 +6,7 @@ Docker
 - [Building a Dockerfile](Docker/Building-a-Dockerfile)
 
 Nautilus
+- Introduction to Nautilus
 - Getting Started
 - Running a Pod
 - Creating Persistent Storage
