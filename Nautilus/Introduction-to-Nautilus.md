@@ -7,9 +7,9 @@ Nautilus is a research compute cluster, available for all MU researchers, and co
 Nautilus has a vast amount of resources, including storage, RAM, CPU, and NVIDIA GPU. These resources can be leveraged for various resource applications, including Deep Learning.
 
 ## Resources
-[Nautilus Documentation](https://ucsd-prp.gitlab.io/)
-[Nautilus GitLab](https://gitlab.nrp-nautilus.io/users/sign_in)
-[Kubernetes Homepage(https://kubernetes.io/)
+* [Nautilus Documentation](https://ucsd-prp.gitlab.io/)
+* [Nautilus GitLab](https://gitlab.nrp-nautilus.io/users/sign_in)
+* [Kubernetes Homepage(https://kubernetes.io/)
 
 ## How to get started
-See [Nautilus/Getting-Started] for how to get started using the Nautilus Kubernetes cluster!
+See [Getting Started](Nautilus/Getting-Started) for how to get started using the Nautilus Kubernetes cluster!
