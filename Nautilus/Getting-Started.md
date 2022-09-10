@@ -2,12 +2,26 @@
 
 ### Step 1: Creating your Nautilus Account
 
+Go to the [Nautilus Portal homepage](https://portal.nrp-nautilus.io/) and click `logging in`:
+
+![](uploads/84968df0ac27ce297f026d03b7ff6d18/Nautilus-Step1.png)
+
+That will take you to this page, where you will select `University of Missouri System`:
+![Nautilus-Step1b](uploads/579bbc14239dcef771741e0ad2dbdb0c/Nautilus-Step1b.png)
+
+This will then redirect you to the SSO for the University of Missouri, where you should enter your university-assigned pawprint and password.
+
 ### Step 2: Requesting Namespace Access
 
+Once you have created your Nautilus account by following the steps above, you need to request access to a namespace before you can start using the cluster. [Namespaces](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/) are a mechanism in Kubernetes for creating groupings of containers and resources. 
+
+As of writing (Sep 10, 2022) the current practice is that each user will have their own namespace created and assigned, thus ensuring that your containers and data cannot be seen or deleted by other users of the cluster. 
+
+To request this be done for you (after you have created an account), send a message via Slack or Email to one of the admins, which at time of writing are Chenhan Zhao (czxrf@mail.missouri.edu) and Alex Hurt (jhurt@missouri.edu)
 ### Step 3: Installing Kubernetes Command Line Tool
 
 ### Step 4: Downloading your Kubernetes Config
 
 ### Step 5 (Optional): Creating your Gitlab Account
 
-## Accessing Nautilus Resources
+## Accessing Nautilus Resources!
