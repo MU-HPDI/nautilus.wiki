@@ -7,7 +7,7 @@ Docker
 
 Nautilus
 - [Introduction to Nautilus](Nautilus/Introduction-to-Nautilus)
-- Getting Started
+- [Getting Started](Nautilus/Getting-Started)
 - Running a Pod
 - Creating Persistent Storage
 - Running a Job
