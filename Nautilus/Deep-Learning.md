@@ -7,7 +7,7 @@ You will need a [persistent volume](Nautilus/Using-Persistent-Storage) with capa
 ## Step 1: Creating the Container
 You will need to create the container will all necessary packages for your preferred deep learning framework, including the scripts used to perform training and testing. 
 
-You will most likely need to use a [Custom Container](Nautilus/Using-a-Custom-Container). There are several Dockerfiles available for frameworks like Detectron2, MMDetection, PyTorch, and MMSegmentation in [docker directory](https://vcs.missouri.edu/hpdi/nautilus/-/tree/main/docker) of this repo.
+You will most likely need to use a [Custom Container](Nautilus/Using-Custom-Containers). There are several Dockerfiles available for frameworks like Detectron2, MMDetection, PyTorch, and MMSegmentation in [docker directory](https://vcs.missouri.edu/hpdi/nautilus/-/tree/main/docker) of this repo.
 
 ## Step 2: Running a Training Job
 Once you have a container placed on a public facing registry, such as Docker Hub or Nautilus' GitLab, you can use a standard Kube YAML Spec to train your model, but with some key differences:
