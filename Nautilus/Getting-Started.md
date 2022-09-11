@@ -28,6 +28,16 @@ To do this, go to the [KubeCtl Install Tools](https://kubernetes.io/docs/tasks/t
 
 ### Step 4: Downloading your Kubernetes Config
 
+After you have logged into the Nautilus portal and been given access to a namespace, you will reach the home page seen here:
+![Screen_Shot_2022-09-11_at_2.26.03_PM](uploads/6e9ab67890825dceee93a8cba08641cf/Screen_Shot_2022-09-11_at_2.26.03_PM.png)
+
+Click on `Get config` in the top right corner. After re-authenticating with your MU SSO credentials, your Kubernetes config file will download. 
+
+After you have downloaded your file, move it to `~/.kube/` so that `kubectl` is properly configured:
+```
+mkdir -p ~/.kube && mv [YOUR FILE HERE] ~/.kube/
+```
+
 ### Step 5 (Optional): Creating your Gitlab Account
 
 ## Accessing Nautilus Resources!
