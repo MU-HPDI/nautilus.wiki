@@ -40,4 +40,12 @@ mkdir -p ~/.kube && mv [YOUR FILE HERE] ~/.kube/
 
 ### Step 5 (Optional): Creating your Gitlab Account
 
+If you are planning to use a custom docker image on the Nautilus cluster, it is recommended to create an account on the Nautilus Gitlab instance. 
+
+This Gitlab will provide source control, CI/CD, and a container registry that can be easily integrated into the Nautilus cluster. 
+
+To create an account, go to the [Nautilus GitLab homepage](https://gitlab.nrp-nautilus.io/users/sign_in) and click `Register Now`.
+
+![Screen_Shot_2022-09-11_at_2.34.48_PM](uploads/e5660d761e9a3f97aed19dd3080cbb00/Screen_Shot_2022-09-11_at_2.34.48_PM.png)
+
 ## Accessing Nautilus Resources!
