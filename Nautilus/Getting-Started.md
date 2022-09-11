@@ -48,4 +48,35 @@ To create an account, go to the [Nautilus GitLab homepage](https://gitlab.nrp-na
 
 ![Screen_Shot_2022-09-11_at_2.34.48_PM](uploads/e5660d761e9a3f97aed19dd3080cbb00/Screen_Shot_2022-09-11_at_2.34.48_PM.png)
 
-## Accessing Nautilus Resources!
+## Accessing Nautilus Resources
+
+To interact with the Nautilus cluster and access the resources available, you will be using the `kubectl` command line tool that you should have already installed.
+
+#### Viewing Pods and Jobs
+To view pods, jobs, or persistent volume claims (PVC) we can use `get`:
+```
+kubectl get pods
+kubectl get jobs 
+kubectl get pvc
+```
+
+#### Getting More Information on a Pod or Job
+We can use `describe` to see more information about pods and jobs:
+```
+kubectl describe pod PODNAME
+kubectl describe job JOBNAME
+```
+
+#### Creating Pods and Jobs
+To create pods and jobs, we will use the `apply` command with the path to a `.yml` spec file, which will define the resources and type of job/pod that should be run:
+```
+kubectl apply -f FILENAME.yml
+```
+
+#### Deleting Pods and Jobs
+After a pod/job has either errored or you are finished using it, you should run `delete` to release the resources. 
+```
+kubectl delete pod PODNAME
+kubectl delete job JOBNAME
+```
+**Note:** This will remove all _local_ storage on the pod/job. Be sure that all of the data you want to keep is copied/moved to a persistent volume.
