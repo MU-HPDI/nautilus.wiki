@@ -20,6 +20,12 @@ As of writing (Sep 10, 2022) the current practice is that each user will have th
 To request this be done for you (after you have created an account), send a message via Slack or Email to one of the admins, which at time of writing are Chenhan Zhao (czxrf@mail.missouri.edu) and Alex Hurt (jhurt@missouri.edu)
 ### Step 3: Installing Kubernetes Command Line Tool
 
+Now that you have requested access to a namespace in the cluster, you will need a command line tool to interact with the cluster. 
+
+To do this, go to the [KubeCtl Install Tools](https://kubernetes.io/docs/tasks/tools/#kubectl) webpage and install `kubectl` to your computer.
+
+![Screen_Shot_2022-09-11_at_2.24.58_PM](uploads/9101ef54d8e5d636dc76185ebaeff596/Screen_Shot_2022-09-11_at_2.24.58_PM.png)
+
 ### Step 4: Downloading your Kubernetes Config
 
 ### Step 5 (Optional): Creating your Gitlab Account
