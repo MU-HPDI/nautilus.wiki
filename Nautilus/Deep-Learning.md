@@ -17,6 +17,7 @@ Once you have a container placed on a public facing registry, such as Docker Hub
 3. Open the port you need for DDP if you are using Distributed training
 4. Create a shared memory RAM volume and attach it to your container for PyTorch to use multiple workers and accelerate training
 
+
 There is a sample PyTorch training YAML in the repo [here](https://vcs.missouri.edu/hpdi/nautilus/-/blob/main/kube/deeplearning/gpu-job.yml).
 
 ## Step 3: Creating a GPU Pod for Inference
