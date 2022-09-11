@@ -50,7 +50,16 @@ To create an account, go to the [Nautilus GitLab homepage](https://gitlab.nrp-na
 
 ## Accessing Nautilus Resources
 
-To interact with the Nautilus cluster and access the resources available, you will be using the `kubectl` command line tool that you should have already installed.
+To interact with the Nautilus cluster and access the resources available, you will be using the `kubectl` command line tool that you should have already installed. You also must have downloaded your kube config and copied it to `~/.kube`.
+
+The general syntax for using `kubectl` is:
+```
+kubectl [command] [TYPE] [NAME] [flags]
+```
+
+There are various resources for using `kubectl`, including the official [reference documentation](https://kubernetes.io/docs/reference/kubectl/)
+
+In the subsections below, we discuss, briefly, some of the common `kubectl` commands that you will use most often: 
 
 #### Viewing Pods and Jobs
 To view pods, jobs, or persistent volume claims (PVC) we can use `get`:
@@ -66,6 +75,14 @@ We can use `describe` to see more information about pods and jobs:
 kubectl describe pod PODNAME
 kubectl describe job JOBNAME
 ```
+
+#### Checking Pod/Job Progress
+To get the standard output and standard error of a job/pod, you can use the `logs`:
+```
+kubectl logs PODNAME
+```
+
+**Note:** This command can only be used on _pods_. To get job progress, you will need to run `kubectl get pods` and get the name of the pods associated with your job
 
 #### Creating Pods and Jobs
 To create pods and jobs, we will use the `apply` command with the path to a `.yml` spec file, which will define the resources and type of job/pod that should be run:
