@@ -113,4 +113,4 @@ kubectl delete job JOBNAME
 
 ## Next Steps
 
-There are pages in this wiki on building YML files for running [pods] and [jobs], as well as how to [create persistent volumes], use a [custom container], and how to [train a neural network].
+There are pages in this wiki on building YML files for running [pods](Nautilus/Running-a-Pod) and [jobs](Nautilus/Running-a-Job), as well as how to [use persistent storage](Nautilus/Using-Persistent-Storage), how to use a [custom container](Nautilus/Using-Custom-Containers), and how to [train a neural network](Nautilus/Deep-Learning).
