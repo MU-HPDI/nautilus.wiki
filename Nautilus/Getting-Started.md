@@ -90,6 +90,19 @@ To create pods and jobs, we will use the `apply` command with the path to a `.ym
 kubectl apply -f FILENAME.yml
 ```
 
+#### Executing Code on Pods
+To execute code on a pod, including attaching to a pod, we an use `exec`.
+
+To get a remote shell to the pod: 
+```
+kubectl exec -it PODNAME -- /bin/bash
+```
+
+To check the GPU utilization of a pod:
+```
+kubectl exec PODNAME -- nvidia-smi
+```
+
 #### Deleting Pods and Jobs
 After a pod/job has either errored or you are finished using it, you should run `delete` to release the resources. 
 ```
