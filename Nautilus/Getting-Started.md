@@ -97,3 +97,7 @@ kubectl delete pod PODNAME
 kubectl delete job JOBNAME
 ```
 **Note:** This will remove all _local_ storage on the pod/job. Be sure that all of the data you want to keep is copied/moved to a persistent volume.
+
+## Next Steps
+
+There are pages in this wiki on building YML files for running [pods] and [jobs], as well as how to [create persistent volumes], use a [custom container], and how to [train a neural network].
