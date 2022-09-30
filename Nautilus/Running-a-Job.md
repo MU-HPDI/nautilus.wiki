@@ -92,4 +92,9 @@ After your job has either finished or errored, you can delete all the pods and j
 kubectl delete job MYJOB
 ```
 
+Reminder that even successful jobs will not automatically be deleted. But you can delete all successful jobs in a namespace (be cautious that there are not other users' jobs in your namespace) with this command:
+```
+kubectl delete jobs --field-selector status.successful=1
+```
+
 Note: Again this is a destructive process so be sure that you have all needed data copied off of the local storage of the pod.
