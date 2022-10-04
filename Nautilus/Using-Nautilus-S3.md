@@ -8,7 +8,7 @@ These resources can be used for uploading datasets to Nautilus PVC, downloading 
 In order to gain access to the S3 resources, you will need to request an S3 access key and secret. To do this you need to create an account in their _[matrix]_ server [here](https://element.nrp-nautilus.io/#/welcome).
 
 #### 2. Send access request message
-Once you have created an account and verified your email address, you can send a message in the **Nautilus Support* channel (seen on the left sidebar) requesting access to the S3 resources. You will also need to specify which regional pool works best for you. 
+Once you have created an account and verified your email address, you can send a message in the **Nautilus Support** channel (seen on the left sidebar) requesting access to the S3 resources. You will also need to specify which regional pool works best for you. 
 
 Here is a sample message:
 >Hi. I was hoping to request access to the S3 resources. The central pool would work best for me. Thank you! 
