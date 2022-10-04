@@ -19,4 +19,6 @@ Once an admin sees your request for access to S3 resources, they will send you a
 
 ## Uploading Data to S3
 
-## Downloading Data to S3
+## Downloading Data from S3
+
+## Transferring Data between Namespaces
