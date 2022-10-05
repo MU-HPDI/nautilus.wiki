@@ -316,22 +316,28 @@ We can view all the buckets currently visible using:
 rclone lsd nautilus:
 ```
 
-## Uploading Data to S3
-If you want to copy data from your local machine, you can use the `rclone copy` command:
+## Uploading and Downloading Data on S3
+If you want to copy data from your local machine to an S3 bucket, you can use the `rclone copy` command:
 ```
 rclone copy --progress --copy-links myDir nautilus:myBucket/myDir
+```
+To download data from S3, we can use the same command, but switching the argument order:
+```
+rclone copy --progress --copy-links nautilus:myBucket/myDir myDir
 ```
 
 Alternatively, if you want a bucket to mirror a local directory, say you have a datasets directory on your hard drive that you want to upload, you can use the `sync` command:
 ```
 rclone sync --progress --copy-links /path/to/datasets nautilus:myBucket
 ```
-**WARNING:** This is a destructive operation. Any/all files in `myBucket` that are not present in `/path/to/datasets` will be deleted. 
+Again, we can perform the same operation in reverse, i.e. a local directory mirror an S3 bucket, we can simply swap the order of the arguments:
+```
+rclone sync --progress --copy-links nautilus:myBucket /path/to/datasets
+```
+**WARNING:** This is a destructive operation. Any/all files in the destination that are not present in the source will be deleted. 
 
-## Downloading Data from S3
-
-## Using RClone in Deployed Applications
+## Using `rclone` in Deployed Applications
 
 ## Using S3 on the Cluster
 
-## Transferring Data between Namespaces
+## Transferring Data between Kubernetes Namespaces
