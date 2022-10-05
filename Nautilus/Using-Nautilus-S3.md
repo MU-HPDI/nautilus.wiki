@@ -300,10 +300,38 @@ q) Quit config
 e/n/d/r/c/s/q> q
 ```
 
+## Creating S3 Buckets
+To create a bucket, we can use the `mkdir` command:
+```
+rclone mkdir remote:bucket
+```
+
+If you have followed the above configuration and want to create a bucket called myBucket, you would run:
+```
+rclone mkdir nautilus:myBucket
+```
+
+We can view all the buckets currently visible using:
+```
+rclone lsd nautilus:
+```
+
 ## Uploading Data to S3
+If you want to copy data from your local machine, you can use the `rclone copy` command:
+```
+rclone copy --progress --copy-links myDir nautilus:myBucket/myDir
+```
+
+Alternatively, if you want a bucket to mirror a local directory, say you have a datasets directory on your hard drive that you want to upload, you can use the `sync` command:
+```
+rclone sync --progress --copy-links /path/to/datasets nautilus:myBucket
+```
+**WARNING:** This is a destructive operation. Any/all files in `myBucket` that are not present in `/path/to/datasets` will be deleted. 
 
 ## Downloading Data from S3
 
-## Using RClone on the Cluster
+## Using RClone in Deployed Applications
+
+## Using S3 on the Cluster
 
 ## Transferring Data between Namespaces
