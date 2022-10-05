@@ -360,6 +360,8 @@ rclone sync
 ```
 ## Using S3 on the Cluster
 
+
+#### Creating a Pod
 When accessing Nautilus S3 resources on the Nautilus Kubernetes cluster, you will need to change the endpoint to the internal URL: http://rook-ceph-rgw-centrals3.rook-central	
 
 There is an example in the repository of starting an `rclone` pod with everything except the access key ID and secret access key already exported to the environment [here]().
@@ -373,6 +375,7 @@ envsubst < rclone_pod.yml | kubectl apply -f -
 
 After the pod has started, you can attach to it using `kubectl exec`. You may want to update the Kube spec file and add a PVC to the pod before starting it.
 
+#### Syncing a PVC to S3
 If you would like to sync a PVC to S3 via a batch job, you will need to create a bucket and then again you can use the provided kube spec file [here]() with exported environment variables:
 ```
 export RCLONE_CONFIG_NAUTILUS_ACCESS_KEY_ID=YOUR_ACCESS_ID_HERE
@@ -382,7 +385,18 @@ rclone mkdir nautilus:$NAUTILUS_PVC_NAME
 envsubst < rclone_sync_to_s3.yml | kubectl apply -f -
 ```
 
-## Transferring Data between Kubernetes Namespaces
-If you have data in a PVC in a Kubernetes namespace and want to transfer the data to another PVC in another namespace, you can use a batch job to sync that PVC to S3 (see above) and then use another batch job in the new namespace to sync the S3 bucket down to the new PVC in the new namespace.
+#### Syncing an S3 Bucket to a PVC
+If you have uploaded data to an S3 bucket from some other source and would like to sync an S3 bucket to a PVC via a batch job, again you can use a provided kube spec file [here]() with exported environment variables:
+```
+export RCLONE_CONFIG_NAUTILUS_ACCESS_KEY_ID=YOUR_ACCESS_ID_HERE
+export RCLONE_CONFIG_NAUTILUS_SECRET_ACCESS_KEY=YOUR_SECRET_HERE
+export NAUTILUS_PVC_NAME=YOUR_PVC_NAME
+envsubst < rclone_sync_from_s3.yml | kubectl apply -f -
+```
 
-There is an example Kube spec for this in the repo [here]().
+## Transferring Data between Kubernetes Namespaces
+If you have data in a PVC in a Kubernetes namespace and want to transfer the data to another PVC in another namespace, you can combine the previous two concepts and build 2 batch jobs:
+1. Upload from PVC to S3 using `rclone_sync_to_s3.yml` in old namespace
+2. Download from S3 to PVC using `rclone_sync_from_s3.yml` in new namespace
+
+
