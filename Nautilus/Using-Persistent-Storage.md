@@ -47,9 +47,10 @@ For publically available .zip and .tar files, you can use `ubuntu` pod and insta
 If you are using data stored in pubilc cloud storage buckets, you can use the corresponding command line tool from that cloud vendor to copy your data from the cloud storage bucket to your volume. There are sample Kube YAML for both [Google Cloud](https://vcs.missouri.edu/hpdi/nautilus/-/blob/main/kube/cloudstorage/gcp.yml) and [AWS](https://vcs.missouri.edu/hpdi/nautilus/-/blob/main/kube/cloudstorage/aws.yml)
 
 #### Using Custom Data
-If you want to use a custom dataset not readily available in the public domain, the recommended method is to use a Google Cloud Bucket.
 
-The steps are as follows:
+If you want to use a custom dataset not readily available in the public domain, the recommended method is to use either the Nautilus provided S3 storage or a personal Google Cloud Bucket.
+
+The steps to use a personal Google Cloud Bucket are as follows:
 1. Create _private_ Google Cloud Bucket (documentation [here](https://cloud.google.com/storage/docs/creating-buckets))
 1. Copy the data from your local machine to the bucket: `gsutil cp MYDATA gs://MYBUCKET`
 1. Create a pod on the nautilus cluster with the `gsutil` command line tool and your PVC attacked, as shown in [this YAML spec](https://vcs.missouri.edu/hpdi/nautilus/-/blob/main/kube/cloudstorage/gcp.yml)
@@ -58,3 +59,5 @@ The steps are as follows:
 1. Copy the data from the bucket to your persistent volume: `gsutil cp gs://MYBUCKET/MYDATA /MYVOLUME/`
 1. Delete the data from the bucket: `gsutil rm gs://MYBUCKET/MYDATA`
 
+
+To use the provided Nautilus S3 storage, you can follow the steps outlined on the [Using Nautilus S3](Nautilus/Using-Nautilus-S3) wiki page.
