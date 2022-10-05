@@ -317,6 +317,8 @@ rclone lsd nautilus:
 ```
 
 ## Uploading and Downloading Data on S3
+
+#### Copying Data
 If you want to copy data from your local machine to an S3 bucket, you can use the `rclone copy` command:
 ```
 rclone copy --progress --copy-links myDir nautilus:myBucket/myDir
@@ -327,6 +329,8 @@ rclone copy --progress --copy-links nautilus:myBucket/myDir myDir
 ```
 The `--progress` flag will enable progress to be printed to `stdout` and the `--copy-links` flag will ensure that symlinks are copied and not broken during upload/download.
 
+
+#### Sync between Local Storage and Remote S3 Bucket
 Alternatively, if you want a bucket to mirror a local directory, say you have a datasets directory on your hard drive that you want to upload, you can use the `sync` command:
 ```
 rclone sync --progress --copy-links /path/to/datasets nautilus:myBucket
