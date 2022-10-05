@@ -325,6 +325,7 @@ To download data from S3, we can use the same command, but switching the argumen
 ```
 rclone copy --progress --copy-links nautilus:myBucket/myDir myDir
 ```
+The `--progress` flag will enable progress to be printed to `stdout` and the `--copy-links` flag will ensure that symlinks are copied and not broken during upload/download.
 
 Alternatively, if you want a bucket to mirror a local directory, say you have a datasets directory on your hard drive that you want to upload, you can use the `sync` command:
 ```
@@ -334,7 +335,7 @@ Again, we can perform the same operation in reverse, i.e. a local directory mirr
 ```
 rclone sync --progress --copy-links nautilus:myBucket /path/to/datasets
 ```
-**WARNING:** This is a destructive operation. Any/all files in the destination that are not present in the source will be deleted. 
+**WARNING:** Sync is a destructive operation. Any/all files in the destination that are not present in the source will be deleted. 
 
 ## Using `rclone` in Deployed Applications
 
