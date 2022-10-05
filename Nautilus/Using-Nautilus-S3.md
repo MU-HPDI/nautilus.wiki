@@ -335,10 +335,29 @@ Again, we can perform the same operation in reverse, i.e. a local directory mirr
 ```
 rclone sync --progress --copy-links nautilus:myBucket /path/to/datasets
 ```
-**WARNING:** Sync is a destructive operation. Any/all files in the destination that are not present in the source will be deleted. 
+**WARNING:** Sync is a destructive operation. Any/all files in the destination that are not present in the source will be deleted. It is recommended to run `sync` with the `--dry-run` flag to see what files will be deleted to ensure data is not unintentionally deleted.
 
 ## Using `rclone` in Deployed Applications
+If you would like to use `rclone` is a deployed application where you do not have access to a CLI to run `rclone config` or you are in an application where you do not want to store your S3 credentials in plain text, `rclone` can be configured entirely from the environment.
 
+This can be useful for applications such as Kubernetes, Continuous Integration, Docker Containers, moving data from other systems, or scripting. 
+
+For interaction with the Nautilus S3 from _outside_ the cluster, we can set these environment variables:
+```
+export RCLONE_CONFIG_NAUTILUS_TYPE=s3
+export RCLONE_CONFIG_NAUTILUS_ENDPOINT=https://s3-central.nrp-nautilus.io
+export RCLONE_CONFIG_NAUTILUS_ACCESS_KEY_ID=YOUR_ACCESS_ID_HERE
+export RCLONE_CONFIG_NAUTILUS_SECRET_ACCESS_KEY=YOUR_SECRET_HERE
+export RCLONE_CONFIG_NAUTILUS_PROVIDER=Other
+```
+
+Once you have exported these to an environment variables, you can interact with `rclone` the exact same way as above:
+```
+rclone lsd nautilus:
+rclone mkdir nautilus:myBucket
+rclone copy ...
+rclone sync
+```
 ## Using S3 on the Cluster
 
 ## Transferring Data between Kubernetes Namespaces
