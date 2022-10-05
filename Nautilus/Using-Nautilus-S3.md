@@ -368,7 +368,7 @@ rclone sync
 #### Creating a Pod
 When accessing Nautilus S3 resources on the Nautilus Kubernetes cluster, you will need to change the endpoint to the internal URL: http://rook-ceph-rgw-centrals3.rook-central	
 
-There is an example in the repository of starting an `rclone` pod with everything except the access key ID and secret access key already exported to the environment [here]().
+There is an example in the repository of starting an `rclone` pod with everything except the access key ID and secret access key already exported to the environment [here](https://vcs.missouri.edu/hpdi/nautilus/-/blob/main/kube/cloudstorage/rclone_pod.yml).
 
 To start the pod with rclone fully configured, you will need to export the environment variables and use `envsubst`:
 ```
@@ -380,7 +380,7 @@ envsubst < rclone_pod.yml | kubectl apply -f -
 After the pod has started, you can attach to it using `kubectl exec`. You may want to update the Kube spec file and add a PVC to the pod before starting it.
 
 #### Syncing a PVC to S3
-If you would like to sync a PVC to S3 via a batch job, you will need to create a bucket and then again you can use the provided kube spec file [here]() with exported environment variables:
+If you would like to sync a PVC to S3 via a batch job, you will need to create a bucket and then again you can use the provided kube spec file [here](https://vcs.missouri.edu/hpdi/nautilus/-/blob/main/kube/cloudstorage/rclone_sync_to_s3.yml) with exported environment variables:
 ```
 export RCLONE_CONFIG_NAUTILUS_ACCESS_KEY_ID=YOUR_ACCESS_ID_HERE
 export RCLONE_CONFIG_NAUTILUS_SECRET_ACCESS_KEY=YOUR_SECRET_HERE
@@ -390,7 +390,7 @@ envsubst < rclone_sync_to_s3.yml | kubectl apply -f -
 ```
 
 #### Syncing an S3 Bucket to a PVC
-If you have uploaded data to an S3 bucket from some other source and would like to sync an S3 bucket to a PVC via a batch job, again you can use a provided kube spec file [here]() with exported environment variables:
+If you have uploaded data to an S3 bucket from some other source and would like to sync an S3 bucket to a PVC via a batch job, again you can use a provided kube spec file [here](https://vcs.missouri.edu/hpdi/nautilus/-/blob/main/kube/cloudstorage/rclone_sync_from_s3.yml) with exported environment variables:
 ```
 export RCLONE_CONFIG_NAUTILUS_ACCESS_KEY_ID=YOUR_ACCESS_ID_HERE
 export RCLONE_CONFIG_NAUTILUS_SECRET_ACCESS_KEY=YOUR_SECRET_HERE
