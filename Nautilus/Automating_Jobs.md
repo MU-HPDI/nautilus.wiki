@@ -2,8 +2,8 @@
 
 ## Step 0: Prerequisites
 
-1. You have a container built and pushed to a Container Registry. For Nautilus GitLab, there are instructions [here](Nautilus/Using-Custom-Containers.md)
-2. You have the data staged to [Persistent Storage](Nautilus/Using-Persistent-Storage.md)
+1. You have a container built and pushed to a Container Registry. For Nautilus GitLab, there are instructions [here](Nautilus/Using-Custom-Containers)
+2. You have the data staged to [Persistent Storage](Nautilus/Using-Persistent-Storage)
 3. You have installed `envsubst` and `kubectl`
 
 ## Step 1: Creating the Template Job Spec
