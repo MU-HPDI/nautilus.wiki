@@ -4,7 +4,8 @@
 
 1. You have a container built and pushed to a Container Registry. For Nautilus GitLab, there are instructions [here](Nautilus/Using-Custom-Containers)
 2. You have the data staged to [Persistent Storage](Nautilus/Using-Persistent-Storage)
-3. You have installed `envsubst` and `kubectl`
+3. The PVC you want to use has the mode of `ReadWriteMany`. This is necessary to allow multiple pods to read and write to your PVC at once.
+4. You have installed `envsubst` and `kubectl`
 
 ## Step 1: Creating the Template Job Spec
 To begin, we will need to create a template YAML spec file. For this example, we will create a job that will save a text file named "helloworld.txt" in 4 directories, but these steps can be replicated for any parallelizable task. 
@@ -26,7 +27,7 @@ spec:
           image: ubuntu:20.04
           workingDir: /output/$DIRPATH
           imagePullPolicy: IfNotPresent
-          command: ["echo", "'hello world'", ">", "helloworld.txt"]
+          command: ["touch", "helloworld.txt"]
           resources:
             limits:
               memory: 4Gi
@@ -77,4 +78,21 @@ job.batch/helloworld-mydir1 created
 job.batch/helloworld-mydir2 created
 job.batch/helloworld-mydir3 created
 job.batch/helloworld-mydir4 created
+```
+
+
+Once the jobs have finished, we can see that the jobs have successfully created the 4 text files:
+```
+$ ls /output/mydir*
+mydir1:
+helloworld.txt
+
+mydir2:
+helloworld.txt
+
+mydir3:
+helloworld.txt
+
+mydir4:
+helloworld.txt
 ```
