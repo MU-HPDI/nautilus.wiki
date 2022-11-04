@@ -97,3 +97,4 @@ Once you have finished using your pod and copied all necessary data from the loc
 ```bash
 kubectl delete pod MYPOD
 ```
+**Note:** On the Nautilus cluster, pods are automatically deleted 6 hours after creation. If you need longer running compute than that, you will need to use a [job](Nautilus/Running-a-Job).
