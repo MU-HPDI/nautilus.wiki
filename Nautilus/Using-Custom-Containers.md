@@ -44,14 +44,14 @@ You will then place that link in your Kube spec for your job or pod:
 ```
 spec:
   containers:
-    - name: mmdet
+    - name: container-name
       image: gitlab-registry.nrp-nautilus.io/USERNAME/REPOSITORY:TAG
 ```
 
 ## Step 5: Create the Job/Pod
 You can now use your custom container by simply creating the pod/job:
 ```
-kubectl create -f mycustompod.yml
+kubectl apply -f mycustompod.yml
 ```
 
 ## Tips on Using Custom Containers

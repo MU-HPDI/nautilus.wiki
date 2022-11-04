@@ -3,7 +3,7 @@
 
 Similar to our introduction to [pods](Nautilus/Running-a-Pod), we will use a sample YAML spec that is already present in the [repo](https://vcs.missouri.edu/hpdi/nautilus/-/blob/main/kube/init/job.yml).
 
-```YAML
+```yaml
 apiVersion: batch/v1
 
 kind: Job
