@@ -26,29 +26,29 @@ spec:
 
 We will now walk through each line/section to understand what we are specifying to Kubernetes:
 
-```YAML
+```yaml
 apiVersion: v1
 ```
 The version of the Kubernetes API that we are using. 
 
-```YAML
+```yaml
 kind: Pod
 ```
 Specify the kind of resource we want to create. In this case, a pod
 
-```YAML
+```yaml
 metadata:
     name: pod-name-sso
 ```
 The metadata of the Pod. In this minimalist example, we specify only a name. Note that this must be unique in the namespace
 
-```YAML
+```yaml
 spec:
     containers:
 ```
 We are specifying what we need (`spec`), and our first set of needs is `containers`
 
-```YAML
+```yaml
     - name: pod-name-sso # YOUR CONTAINER NAME HERE
       image: ubuntu:20.04
       command: ["sh", "-c", "echo 'Im a new pod' && sleep infinity"]
@@ -77,7 +77,7 @@ Note: The max amount of resources for a pod is 12 GB of RAM and 2 CPU cores (and
 ## Step 2: Creating the Pod
 
 Once you have your YAML spec created, you can create your pod using the `kubectl apply` or `kubectl create` commands:
-```
+```bash
 kubectl create -f MYFILE.yml
 ```
 Note: Creation of a Pod will take time. It is not instantaneous. You can use `kubectl get pods` to check when your pod is running
@@ -85,7 +85,7 @@ Note: Creation of a Pod will take time. It is not instantaneous. You can use `ku
 ## Step 3: Attaching to the Pod
 For a running pod, you can attach to the pod using the `kubectl exec` command:
 
-```
+```bash
 kubectl exec -it MYPOD -- /bin/bash
 ```
 
@@ -94,6 +94,6 @@ From here, you can perform any/all compute that you need. Be sure to save any ar
 ## Step 4: Deleting the Pod
 
 Once you have finished using your pod and copied all necessary data from the local pod storage, delete the pod:
-```
+```bash
 kubectl delete pod MYPOD
 ```
