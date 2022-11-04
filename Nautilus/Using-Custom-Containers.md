@@ -51,7 +51,7 @@ spec:
 ## Step 5: Create the Job/Pod
 You can now use your custom container by simply creating the pod/job:
 ```
-kubectl create -f mycustompod.yml
+kubectl apply -f mycustompod.yml
 ```
 
 ## Tips on Using Custom Containers
