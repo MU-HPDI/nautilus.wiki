@@ -16,4 +16,4 @@ Nautilus
 - [Running a Job](Nautilus/Running-a-Job)
 - [Using a Custom Container](Nautilus/Using-Custom-Containers)
 - [Deep Learning on Nautilus](Nautilus/Deep-Learning)
-- [Automating Jobs](Nautilus/Automating_Jobs)
+- [Automating Jobs](Nautilus/Automating-Jobs)
