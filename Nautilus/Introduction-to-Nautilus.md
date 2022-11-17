@@ -12,4 +12,4 @@ Nautilus has a vast amount of resources, including storage, RAM, CPU, and NVIDIA
 * [Kubernetes Homepage](https://kubernetes.io/)
 
 ## How to get started
-See [Getting Started](Nautilus/Getting-Started) for how to get started using the Nautilus Kubernetes cluster!
+See [Getting Started](./Getting-Started) for how to get started using the Nautilus Kubernetes cluster!

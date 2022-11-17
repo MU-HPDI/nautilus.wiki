@@ -2,12 +2,12 @@ One of the many compute applications to which nautilus is well suited is trainin
 This page describes the steps necessary to train and evaluate deep learning models on the Nautilus cluster
 
 ## Step 0: Prerequisites
-You will need a [persistent volume](Nautilus/Using-Persistent-Storage) with capacity of at least 50GB, but likely more for checkpoints and training/testing data
+You will need a [persistent volume](./Using-Persistent-Storage) with capacity of at least 50GB, but likely more for checkpoints and training/testing data
 
 ## Step 1: Creating the Container
 You will need to create the container will all necessary packages for your preferred deep learning framework, including the scripts used to perform training and testing. 
 
-You will most likely need to use a [Custom Container](Nautilus/Using-Custom-Containers). There are several Dockerfiles available for frameworks like Detectron2, MMDetection, PyTorch, and MMSegmentation in [docker directory](https://github.com/MU-HPDI/nautilus/tree/main/docker) of this repo.
+You will most likely need to use a [Custom Container](./Using-Custom-Containers). There are several Dockerfiles available for frameworks like Detectron2, MMDetection, PyTorch, and MMSegmentation in [docker directory](https://github.com/MU-HPDI/nautilus/tree/main/docker) of this repo.
 
 ## Step 2: Running a Training Job
 Once you have a container placed on a public facing registry, such as Docker Hub or Nautilus' GitLab, you can use a standard Kube YAML Spec to train your model, but with some key differences:
@@ -29,4 +29,4 @@ You will need to complete all the same steps from the training of the model, but
 There is a sample Kube Spec for a GPU pod [here](https://github.com/MU-HPDI/nautilus/blob/main/kube/deeplearning/gpu-pod.yml).
 
 ## Step 4: Copying Results Out of Nautilus
-If you want to use your trained checkpoints outside of Nautilus, it is recommended to use a cloud storage bucket for transfer rather than `kubectl cp` if the size of the data is > 1 GB. There is information on doing that [here](Nautilus/Using-Persistent-Storage)
+If you want to use your trained checkpoints outside of Nautilus, it is recommended to use a cloud storage bucket for transfer rather than `kubectl cp` if the size of the data is > 1 GB. There is information on doing that [here](./Using-Persistent-Storage)

@@ -1,7 +1,7 @@
 
 ## Building a Job YAML Spec
 
-Similar to our introduction to [pods](Nautilus/Running-a-Pod), we will use a sample YAML spec that is already present in the [repo](https://github.com/MU-HPDI/nautilus/blob/main/kube/init/job.yml).
+Similar to our introduction to [pods](./Running-a-Pod), we will use a sample YAML spec that is already present in the [repo](https://github.com/MU-HPDI/nautilus/blob/main/kube/init/job.yml).
 
 ```yaml
 apiVersion: batch/v1

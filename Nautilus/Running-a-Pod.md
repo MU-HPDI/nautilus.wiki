@@ -72,7 +72,7 @@ We are defining the resources for the container, in two steps. The first is the 
 
 Note: The pod will not be scheduled on a node (i.e., will not be created) until your requests are met, so do not specify too many resources.
 
-Note: The max amount of resources for a pod is 12 GB of RAM and 2 CPU cores (and 2 NVIDIA GPUs). Any more, and you will receive an error. If you need more resources than that, you will need to create a [job](Nautilus/Running-a-Job).
+Note: The max amount of resources for a pod is 12 GB of RAM and 2 CPU cores (and 2 NVIDIA GPUs). Any more, and you will receive an error. If you need more resources than that, you will need to create a [job](./Running-a-Job).
 
 ## Step 2: Creating the Pod
 
@@ -97,4 +97,4 @@ Once you have finished using your pod and copied all necessary data from the loc
 ```bash
 kubectl delete pod MYPOD
 ```
-**Note:** On the Nautilus cluster, pods are automatically deleted 6 hours after creation. If you need longer running compute than that, you will need to use a [job](Nautilus/Running-a-Job).
+**Note:** On the Nautilus cluster, pods are automatically deleted 6 hours after creation. If you need longer running compute than that, you will need to use a [job](./Running-a-Job).

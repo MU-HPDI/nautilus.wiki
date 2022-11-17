@@ -2,8 +2,8 @@
 
 ## Step 0: Prerequisites
 
-1. You have a container built and pushed to a Container Registry. For Nautilus GitLab, there are instructions [here](Nautilus/Using-Custom-Containers)
-2. You have the data staged to [Persistent Storage](Nautilus/Using-Persistent-Storage)
+1. You have a container built and pushed to a Container Registry. For Nautilus GitLab, there are instructions [here](./Using-Custom-Containers)
+2. You have the data staged to [Persistent Storage](./Using-Persistent-Storage)
 3. The PVC you want to use has the mode of `ReadWriteMany`. This is necessary to allow multiple pods to read and write to your PVC at once.
 4. You have installed `envsubst` and `kubectl`
 

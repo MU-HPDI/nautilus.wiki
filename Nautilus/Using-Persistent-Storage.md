@@ -60,4 +60,4 @@ The steps to use a personal Google Cloud Bucket are as follows:
 1. Delete the data from the bucket: `gsutil rm gs://MYBUCKET/MYDATA`
 
 
-To use the provided Nautilus S3 storage, you can follow the steps outlined on the [Using Nautilus S3](Nautilus/Using-Nautilus-S3) wiki page.
+To use the provided Nautilus S3 storage, you can follow the steps outlined on the [Using Nautilus S3](./Using-Nautilus-S3) wiki page.

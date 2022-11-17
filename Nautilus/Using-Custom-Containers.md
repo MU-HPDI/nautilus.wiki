@@ -11,7 +11,7 @@ You can then (if you want) choose to make everything except the container regist
 ## Step 2: Creating the Container
 Using your local docker installation and code, create a standalone docker container, meaning that all libraries, packages, and code are present in the final container. Do not build in any requirement of code being mounted to the running container if you are wanting to use this container for jobs on Nautilus.
 
-If you are unfamiliar with docker, there is a short tutorial on building a container with Dockerfiles [here](Docker/Building-a-Dockerfile]. There are also many resources available online including the [Dockerfile reference](https://docs.docker.com/engine/reference/builder/).
+If you are unfamiliar with docker, there is a short tutorial on building a container with Dockerfiles [here](./Building-a-Dockerfile]. There are also many resources available online including the [Dockerfile reference](https://docs.docker.com/engine/reference/builder/).
 
 Once you have a standalone docker container, push your Dockerfile to the root of your repository from Step 1.
 
