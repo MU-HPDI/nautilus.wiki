@@ -7,7 +7,7 @@ You will need a [persistent volume](Nautilus/Using-Persistent-Storage) with capa
 ## Step 1: Creating the Container
 You will need to create the container will all necessary packages for your preferred deep learning framework, including the scripts used to perform training and testing. 
 
-You will most likely need to use a [Custom Container](Nautilus/Using-Custom-Containers). There are several Dockerfiles available for frameworks like Detectron2, MMDetection, PyTorch, and MMSegmentation in [docker directory](https://vcs.missouri.edu/hpdi/nautilus/-/tree/main/docker) of this repo.
+You will most likely need to use a [Custom Container](Nautilus/Using-Custom-Containers). There are several Dockerfiles available for frameworks like Detectron2, MMDetection, PyTorch, and MMSegmentation in [docker directory](https://github.com/MU-HPDI/nautilus/tree/main/docker) of this repo.
 
 ## Step 2: Running a Training Job
 Once you have a container placed on a public facing registry, such as Docker Hub or Nautilus' GitLab, you can use a standard Kube YAML Spec to train your model, but with some key differences:
@@ -18,7 +18,7 @@ Once you have a container placed on a public facing registry, such as Docker Hub
 4. Create a shared memory RAM volume and attach it to your container for PyTorch to use multiple workers and accelerate training
 
 
-There is a sample PyTorch training YAML in the repo [here](https://vcs.missouri.edu/hpdi/nautilus/-/blob/main/kube/deeplearning/gpu-job.yml).
+There is a sample PyTorch training YAML in the repo [here](https://github.com/MU-HPDI/nautilus/blob/main/kube/deeplearning/gpu-job.yml).
 
 ## Step 3: Creating a GPU Pod for Inference
 
@@ -26,7 +26,7 @@ After your model has been trained, you will likely need to run evaluation or inf
 
 You will need to complete all the same steps from the training of the model, but ensure that your `command` is `sleep infinity` and that you have only requested the amount of resources allowed for Pods (12 GB RAM, 2 CPU, 1 GPU). 
 
-There is a sample Kube Spec for a GPU pod [here](https://vcs.missouri.edu/hpdi/nautilus/-/blob/main/kube/deeplearning/gpu-pod.yml).
+There is a sample Kube Spec for a GPU pod [here](https://github.com/MU-HPDI/nautilus/blob/main/kube/deeplearning/gpu-pod.yml).
 
 ## Step 4: Copying Results Out of Nautilus
 If you want to use your trained checkpoints outside of Nautilus, it is recommended to use a cloud storage bucket for transfer rather than `kubectl cp` if the size of the data is > 1 GB. There is information on doing that [here](Nautilus/Using-Persistent-Storage)

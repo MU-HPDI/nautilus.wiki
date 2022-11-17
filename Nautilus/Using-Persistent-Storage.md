@@ -5,7 +5,7 @@ The storage built into pods and jobs will be deleted when the pod/job are delete
 
 To create persistent storage, you need to make a persistent volume claim, or PVC.
 
-You can use the template present in the repo [here](https://vcs.missouri.edu/hpdi/nautilus/-/blob/main/kube/init/persistent_volume.yml). Be sure to change the `your_name` to the name of the persistent storage volume that you want.
+You can use the template present in the repo [here](https://github.com/MU-HPDI/nautilus/blob/main/kube/init/persistent_volume.yml). Be sure to change the `your_name` to the name of the persistent storage volume that you want.
 
 For capacity, 500GB is a good starting point, and keep in mind that it can be increased to larger capacity at a later time if necessary. 
 
@@ -34,7 +34,7 @@ spec:
 
 ```
 
-An example kube spec YAML file can be found in the repo [here](https://vcs.missouri.edu/hpdi/nautilus/-/blob/main/kube/init/pod_pvc.yml).
+An example kube spec YAML file can be found in the repo [here](https://github.com/MU-HPDI/nautilus/blob/main/kube/init/pod_pvc.yml).
 
 ## Copying Data to Persistent Storage
 
@@ -44,7 +44,7 @@ Now that you have a persistent volume created and know how to use it in a pod or
 For publically available .zip and .tar files, you can use `ubuntu` pod and install `wget` or `curl` to get the data onto your volume.
 
 #### Accessing Public Cloud Storage
-If you are using data stored in pubilc cloud storage buckets, you can use the corresponding command line tool from that cloud vendor to copy your data from the cloud storage bucket to your volume. There are sample Kube YAML for both [Google Cloud](https://vcs.missouri.edu/hpdi/nautilus/-/blob/main/kube/cloudstorage/gcp.yml) and [AWS](https://vcs.missouri.edu/hpdi/nautilus/-/blob/main/kube/cloudstorage/aws.yml)
+If you are using data stored in pubilc cloud storage buckets, you can use the corresponding command line tool from that cloud vendor to copy your data from the cloud storage bucket to your volume. There are sample Kube YAML for both [Google Cloud](https://github.com/MU-HPDI/nautilus/blob/main/kube/cloudstorage/gcp.yml) and [AWS](https://github.com/MU-HPDI/nautilus/blob/main/kube/cloudstorage/aws.yml)
 
 #### Using Custom Data
 
@@ -53,7 +53,7 @@ If you want to use a custom dataset not readily available in the public domain, 
 The steps to use a personal Google Cloud Bucket are as follows:
 1. Create _private_ Google Cloud Bucket (documentation [here](https://cloud.google.com/storage/docs/creating-buckets))
 1. Copy the data from your local machine to the bucket: `gsutil cp MYDATA gs://MYBUCKET`
-1. Create a pod on the nautilus cluster with the `gsutil` command line tool and your PVC attacked, as shown in [this YAML spec](https://vcs.missouri.edu/hpdi/nautilus/-/blob/main/kube/cloudstorage/gcp.yml)
+1. Create a pod on the nautilus cluster with the `gsutil` command line tool and your PVC attacked, as shown in [this YAML spec](https://github.com/MU-HPDI/nautilus/blob/main/kube/cloudstorage/gcp.yml)
 1. Open a terminal to your GCP pod: `kubectl exec -it MYPOD -- /bin/bash`
 1. Login to your Google Account from the pod: `gsutil configure`
 1. Copy the data from the bucket to your persistent volume: `gsutil cp gs://MYBUCKET/MYDATA /MYVOLUME/`

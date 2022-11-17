@@ -3,7 +3,7 @@
 We first must define all the parameters for our pod. We will use this _minimalist_ example. There are **many** more optional parameters that you may be interested in depending on your compute needs. The full API documentation is [here](https://kubernetes.io/docs/reference/kubernetes-api/)
 
 
-The YAML we will use for basic Pod creation is shown below. This is identical to the sample YAML in the repo [here](https://vcs.missouri.edu/hpdi/nautilus/-/blob/main/kube/init/pod.yml).
+The YAML we will use for basic Pod creation is shown below. This is identical to the sample YAML in the repo [here](https://github.com/MU-HPDI/nautilus/blob/main/kube/init/pod.yml).
 
 ```yaml
 apiVersion: v1

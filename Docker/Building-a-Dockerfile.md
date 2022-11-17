@@ -51,5 +51,5 @@ CMD /bin/bash
 
 ## Sample Dockerfiles
 
-There are sample Dockerfiles available in the [docker directory](https://vcs.missouri.edu/hpdi/nautilus/-/tree/main/docker) of this repo.
+There are sample Dockerfiles available in the [docker directory](https://github.com/MU-HPDI/nautilus/tree/main/docker) of this repo.
 
