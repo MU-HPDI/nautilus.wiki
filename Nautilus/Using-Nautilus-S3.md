@@ -306,9 +306,9 @@ To create a bucket, we can use the `mkdir` command:
 rclone mkdir remote:bucket
 ```
 
-If you have followed the above configuration and want to create a bucket called myBucket, you would run:
+If you have followed the above configuration and want to create a bucket called `my-bucket`, you would run:
 ```
-rclone mkdir nautilus:myBucket
+rclone mkdir nautilus:my-bucket
 ```
 
 We can view all the buckets currently visible using:
