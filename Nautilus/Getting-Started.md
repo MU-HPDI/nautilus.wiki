@@ -20,11 +20,41 @@ As of writing (Sep 10, 2022) the current practice is that each user will have th
 To request this be done for you (after you have created an account), send a message via Slack or Email to one of the admins, which at time of writing are Chenhan Zhao (czxrf@mail.missouri.edu) and Alex Hurt (jhurt@missouri.edu)
 ### Step 3: Installing Kubernetes Command Line Tool
 
-Now that you have requested access to a namespace in the cluster, you will need a command line tool to interact with the cluster. 
 
-To do this, go to the [KubeCtl Install Tools](https://kubernetes.io/docs/tasks/tools/#kubectl) webpage and install `kubectl` to your computer.
+Now that you have requested access to a namespace in the cluster, you will need a command line tool to interact with the cluster. 
+##### Installing Locally
+
+To install on a local machine where you have administrative access, go to the [KubeCtl Install Tools](https://kubernetes.io/docs/tasks/tools/#kubectl) webpage and install `kubectl` to your computer.
 
 ![Screen_Shot_2022-09-11_at_2.24.58_PM](uploads/9101ef54d8e5d636dc76185ebaeff596/Screen_Shot_2022-09-11_at_2.24.58_PM.png)
+
+##### Installing without Admin
+If you would like to install start and run K8s pods and jobs on existing resources, login to an NRP Jupyter instance, such as mizzou.nrp-nautilus.io with CILogon, and spawn a container with cURL installed, such as `Stack Datascience`.
+
+Once you have entered Jupyter Lab, create a terminal from the launcher page and perform the following steps:
+1.  Download KubeCTL from K8s:
+```
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+```
+
+2. Verify the Installation:
+```
+curl -LO "https://dl.k8s.io/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl.sha256"
+echo "$(cat kubectl.sha256)  kubectl" | sha256sum --check
+```
+You should see `kubectl: OK`
+
+3. Move KubeCTL to `~/.local/bin`:
+```
+chmod +x kubectl
+mkdir -p ~/.local/bin
+mv ./kubectl ~/.local/bin/kubectl
+```
+
+4. Add `~/.local/bin` to the `$PATH`:
+```
+export PATH=~/.local/bin:$PATH
+```
 
 ### Step 4: Downloading your Kubernetes Config
 
@@ -37,6 +67,8 @@ After you have downloaded your file, move it to `~/.kube/` so that `kubectl` is 
 ```
 mkdir -p ~/.kube && mv [YOUR FILE HERE] ~/.kube/
 ```
+
+**Note:** If you have installed KubeCTL to a Jupyter environment, you will need to upload your config to the Jupyter environment and then move it to `~/.kube` similarly to above.
 
 ### Step 5 (Optional): Creating your Gitlab Account
 
