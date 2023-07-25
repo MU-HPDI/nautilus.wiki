@@ -17,7 +17,7 @@ Once you have created your Nautilus account by following the steps above, you ne
 
 As of writing (Sep 10, 2022) the current practice is that each user will have their own namespace created and assigned, thus ensuring that your containers and data cannot be seen or deleted by other users of the cluster. 
 
-To request this be done for you (after you have created an account), send a message via Slack or Email to one of the admins, which at time of writing are Chenhan Zhao (czxrf@mail.missouri.edu) and Alex Hurt (jhurt@missouri.edu)
+To request this be done for you (after you have created an account), send a message via Slack or Email to one of the admins, which at time of writing are Chenhan Zhao (czxrf@mail.missouri.edu), Anes Ouadou (aomqc@mail.missouri.edu), and Alex Hurt (jhurt@missouri.edu)
 ### Step 3: Installing Kubernetes Command Line Tool
 
 
