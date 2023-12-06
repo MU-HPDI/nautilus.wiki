@@ -1,11 +1,9 @@
-
 [Home](home)
 
 Docker
 
 - [Introduction to Docker](./Introduction-to-Docker)
 - [Building a Dockerfile](./Building-a-Dockerfile)
-
 
 Nautilus Basics
 
@@ -19,6 +17,10 @@ Nautilus Advanced Usage
 
 - [Using a Custom Container](./Using-Custom-Containers)
 - [Using Nautilus S3](./Using-Nautilus-S3)
-- [Jupyter Notebooks on Nautilus](./Jupyter-Notebook)
 - [Deep Learning on Nautilus](./Deep-Learning)
 - [Automating Jobs](./Automating-Jobs)
+
+Jupyter
+
+- [Jupyter Notebooks on Nautilus](./Jupyter-Notebook)
+- [Deploying JupyterHub on Nautilus](./JupyterHub)
