@@ -48,11 +48,11 @@ You will need to change:
 
 - `secret_token` to the output of `openssl rand -hex 32`
 - `client_id` and `client_secret` to the values you were given from Step 1 (CiLogon)
-- `admin_users` should be set to the list of email addresses for users you'd like to have administrative access to your JupyterHub insance
-- oauth_callback_url should be set to the same value from Step 1 (CiLogn): https://[name].nrp-nautilus.io/hub/oauth_callback
-- `ingress.hosts` and `ingress.tls.hosts` should be updated to your home URL: https://[name].nrp-nautilus.io/
+- `admin_users` should be set to the list of email addresses for users you'd like to have administrative access to your JupyterHub instance
+- `oauth_callback_url` should be set to the same value from Step 1 (CiLogn): `https://[name].nrp-nautilus.io/hub/oauth_callback`
+- `ingress.hosts` and `ingress.tls.hosts` should be updated to your home URL: `https://[name].nrp-nautilus.io/`
 
-The final set of changes you will need are the set of containers that users can spawn, which is set in the `profileList`. Each entry should consist of:
+The final set of changes you will need are the set of containers that users can spawn, which is set in the `profileList`. Each entry should consist of three keys:
 
 ```
 - display_name: Stack Minimal
