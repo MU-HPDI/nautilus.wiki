@@ -12,7 +12,7 @@ You must have namespace administrator on the cluster
 
    - **Client Name:** The name of your OIDC client, such as University of Missouri System
    - **Contact Email:** Your organizational email address
-   - **Home URL:**: The URL that will host your jupyter instance, this will be `https://[name].nrp-nautilus.io`. Example: https://mizzou.nrp-nautilus.io
+   - **Home URL:** The URL that will host your jupyter instance, this will be `https://[name].nrp-nautilus.io`. Example: https://mizzou.nrp-nautilus.io
    - **Callback URLs:** Your home URL's oauth callback. The format will be `https://[name].nrp-nautilus.io/hub/oauth_callback`. Example: https://mizzou.nrp-nautilus.io/hub/oauth_callback
    - **Client Type:** Confidential
    - **Scopes:**
