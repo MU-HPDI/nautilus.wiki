@@ -40,6 +40,7 @@ Helm Installation Documentation: https://helm.sh/docs/intro/install/
 
 ## Step 4: Build Configuration YAML
 
+#### Template Configuration Files
 In order to deploy your JupyterHub instance, you will need to configure it using a YAML file.
 
 A template YAML file is provided [here](https://ucsd-prp.gitlab.io/userdocs/jupyter/values.yaml).
@@ -52,6 +53,12 @@ You will need to change:
 - `oauth_callback_url` should be set to the same value from Step 1 (CiLogn): `https://[name].nrp-nautilus.io/hub/oauth_callback`
 - `ingress.hosts` and `ingress.tls.hosts` should be updated to your home URL: `https://[name].nrp-nautilus.io/`
 
+#### Setting up Authentication
+Additionally, you will need to setup the correct set of identity providers (IDP) that are allowed. The values you provide in this section will set which CILogon authentication methods will allow users to enter your JuypterHub instance. Any CILogon authentication type not listed here will not be allowed into your JupyterHub instance. 
+
+Note that you should not allow GitHub or Google, as it would allow virtually anyone to utilize NRP resources through your instance. You then can set the allowed domains to filter through multiple domains in your IDP, for example you may want to allow `myuni.edu` as well as `mail.myuni.edu`. 
+
+#### Setting up the Container Spawner
 The final set of changes you will need are the set of containers that users can spawn, which is set in the `profileList`. Each entry should consist of three keys:
 
 ```
